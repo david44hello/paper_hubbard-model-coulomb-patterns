@@ -1,0 +1,600 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Weak Coulomb Repulsion Turns the Phase Separation of the Strongly Repulsive Hubbard Model into Intermediate-Scale Patterns at Every Density Between the Two Phases},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prob}{\mathbf{P}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\sD}{\mathsf{d}}
+\newcommand{\sG}{\mathsf{G}}
+\newcommand{\sH}{\mathsf{H}}
+\newcommand{\sh}{\mathsf{h}}
+\newcommand{\sM}{\mathfrak{M}}
+\newcommand{\sfF}{\mathsf F}
+\newcommand{\sfM}{\mathsf M}
+\newcommand{\sfN}{\mathsf N}
+\newcommand{\sfO}{\mathsf O}
+\newcommand{\sfV}{\mathsf V}
+\newcommand{\sJ}{\mathfrak J}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\vk}{\varkappa}
+\newcommand{\DD}{\mathfrak D}
+\DeclareMathOperator{\Pay}{Pay}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\sm}{s_{\rm m}}
+\newcommand{\sP}{s_{\rm p}}
+\newcommand{\bs}{\bar s}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\re}{Re}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\sF}{\mathsf{F}}
+\newcommand{\sL}{\mathsf{L}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\dd}{\,d}
+\newcommand{\lnorm}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\nn}{\boldsymbol n}
+\newcommand{\pp}{{\boldsymbol p}}
+\newcommand{\be}{\bar e}
+\newcommand{\Dq}{\mathsf D}
+\DeclareMathOperator{\Per}{Per}
+\newtheorem{remark}[theorem]{Remark}
+\title[Coulomb patterns at every density between the two phases]{Weak Coulomb Repulsion Turns the Phase Separation of the Strongly Repulsive Hubbard Model into Intermediate-Scale Patterns at Every Density Between the Two Phases}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B24, 81V74, 49Q10}
+\keywords{Hubbard model, Coulomb repulsion, frustrated phase separation, pattern formation, isoperimetric problem with long-range interaction, liquid drop model, bubbles, doped antiferromagnet, surface tension, ground state, strongly correlated electrons}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25603733}{December 24, 2026, 14:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FNVPP.TLVJK}{mathpreprints.org/FNVPP.TLVJK}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+At every fixed large repulsion $U$ the lightly doped Hubbard model on the square and on the simple cubic lattice separates into an undoped phase and a phase that is rich in holes. A Coulomb repulsion $g/\abs{x-y}$ between the electrons, with a uniform neutralizing background, does not allow this on large scales. For small $g$ and a small density of holes the phase rich in holes breaks into nearly round droplets of nearly one size, as was proved in a companion paper. Here we treat every density between the ones of the two phases, for $d=2,3$. To the leading order in $g$ the Coulomb repulsion costs the energy $g^{1/d}\,\mathsf f_d(\theta)$ per site, up to a factor that depends on $U$ and on the surface tension between the two phases, and up to a small relative error for large $U$. Here $0<\theta<1$ is the part of the volume that the phase rich in holes fills. $U$ has to be large depending on the accuracy and on a compact subinterval of $(0,1)$, but not on $\theta$ in it. Then $g$ has to be small depending on $U$ and on the density. $\mathsf f_d(\theta)$ is the lowest energy of a classical problem: sets with the volume part $\theta$, the area of their boundary, and the Coulomb energy of their charge with the background. On the scale $g^{-1/d}$ the holes form a pattern that has locally nearly the smallest classical energy. So the question which patterns occur, for example droplets or stripes, becomes a question on the classical problem, which we do not answer in general. Near the upper end of the interval the answer is known, and there the undoped phase forms nearly round bubbles of nearly one size in the phase rich in holes.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/FNVPP.TLVJK}{mathpreprints.org/FNVPP.TLVJK} and \href{https://github.com/david44hello/paper_hubbard-model-coulomb-patterns/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 14:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25603733}{doi:10.5281/zenodo.25603733} (latest \href{https://doi.org/10.5281/zenodo.25603732}{25603732}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hubbard-model-coulomb-patterns/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}\label{q:sec:intro}
+\subsection{The model and the question}
+Let $d=2$ or $3$, let $\Lambda=(\Z/L\Z)^d$ with $N=L^d$ sites, where $L$ is a power of two, and
+\begin{equation}\label{q:eq:model}
+ H=-\sum_{\langle x,y\rangle,\sigma}\big(c^\dagger_{x\sigma}c_{y\sigma}+c^\dagger_{y\sigma}c_{x\sigma}\big)+U\sum_xn_{x\uparrow}n_{x\downarrow},\qquad H_g=H+\frac g2\sum_{x,y\in\Lambda}\Big(q_x-\frac hN\Big)\Big(q_y-\frac hN\Big)v_L(x-y) .
+\end{equation}
+We consider $N-h$ electrons and say that there are $h$ holes. $q_x=1-n_x$ is the charge that is missing at the site $x$, $v_L$ is the periodic form of $1/\abs x$ with $v_L(0)=0$, see \cite[(1.8)]{P}, and $h/N$ belongs to a uniform background that makes the system neutral. For $d=2$ this is the Coulomb repulsion of electrons in a plane, with the potential of the three-dimensional space. Let $E_h^g$ be the lowest energy of $H_g$ with $N-h$ electrons, and $E_h=E_h^0$.
+
+Let $J=4/U$ and $R=J^{-1/(d+2)}$, and let $\rho_*$ and $\kappa_d$ be the numbers in \cite[Section 1.1]{P}, which depend only on $d$. In \cite{N} it is proved that for every large $U$ there are $m_U$ and $\delta_U>0$ with
+\begin{equation}\label{q:eq:linear}
+ E_h-E_0+2dh=m_Uh+o(N)\qquad\text{for }0\le h\le\delta_UN,
+\end{equation}
+and that $R^2m_U\to\kappa_d$, $R^d\delta_U\to\rho_*$ as $U\to\infty$. So without the Coulomb repulsion the undoped phase and a phase with nearly the density $\rho_*R^{-d}$ of holes coexist. In \cite{O} it is proved that at small densities nearly all holes lie in one region, which is nearly a ball, and that the energy of its surface is close to $\sigma_dR^{-2}$ for a unit of area, where lengths are measured in units of $R$. Here $\sigma_d>0$ is the surface tension of \cite{G}, which does not depend on $U$.
+
+Emery and Kivelson \cite{EK} proposed that a Coulomb repulsion mixes the two phases on an intermediate scale, and that this \emph{frustrated phase separation} is important for doped antiferromagnets. The competition of the surface energy and the Coulomb energy gives the length
+\begin{equation}\label{q:eq:rho}
+ \varrho=\Big(\frac{\sigma_d}{gR\rho_*^2}\Big)^{1/d}
+\end{equation}
+in units of $R$, that is, $\varrho R$ in units of the lattice. In \cite{P} it is proved that for small $g$ and small densities the phase rich in holes forms nearly round droplets with the radius $r_d\varrho R$, where $r_2=\frac12\sqrt3$ and $r_3=(\frac{15}{8\pi})^{1/3}$. In this paper we treat all densities between the ones of the two phases. Let
+\[
+ \theta=\frac{\delta R^d}{\rho_*}
+\]
+for a density $\delta$ of the holes. This is the part of the volume that the phase rich in holes fills, up to an error that goes to zero as $U\to\infty$.
+
+\subsection{The classical problem}
+Two phases with the charges $1-\theta$ and $-\theta$, where the first one fills a set $E$ with the volume part $\theta$, have the energy
+\begin{equation}\label{q:eq:classical}
+ \text{area of the boundary of }E\ +\ \frac12\int\!\!\int\frac{(\one_E(x)-\theta)(\one_E(y)-\theta)}{\abs{x-y}}\dd x\dd y .
+\end{equation}
+Let $\mathsf f_d(\theta)$ be the lowest energy per volume for periodic sets, see \eqref{k:eq:f} for the exact definition. This function is continuous on $[0,1]$ and positive on $(0,1)$, and $\mathsf f_d(\theta)=\mathsf f_d(1-\theta)$. By Lemma~\ref{k:lem:cont} $\mathsf f_d(\theta)/\theta$ goes to $e_d$ as $\theta\to0$, where $e_2=\frac8{\sqrt3}$ and $e_3=3(\frac{9\pi}5)^{1/3}$ are the energies per volume of the balls with the radius $r_d$ without the background. In general the minimizers are not known. For $d=3$ parallel plates give $\mathsf f_3(\theta)\le3(\frac\pi6)^{1/3}(\theta(1-\theta))^{2/3}$, and one expects an equality for $\theta$ near $\frac12$, but this is not proved.
+
+\subsection{Results}
+\begin{theorem}[Energy]\label{q:thm:energy}
+Let $d=2$ or $3$. For every $0<\zeta\le1$ and $0<\theta_0\le\frac12$ there is $U_0$, such that for every fixed $U\ge U_0$ and every density $\delta=\theta\rho_*R^{-d}$ with $\theta_0\le\theta\le1-\theta_0$ there is $g_0>0$ with
+\[
+ \Big|\,\frac{E_h^g-E_h}{N\,R^{-d-2}\,\mathfrak b_d\,(gR)^{1/d}}-\mathsf f_d(\theta)\Big|\le\zeta,\qquad\mathfrak b_d=\sigma_d^{1-1/d}\rho_*^{2/d},
+\]
+for $0<g\le g_0$, $L\ge L_0$ and $\abs{\frac hN-\delta}\le\eta_0$, where $L_0$ and $\eta_0>0$ depend on $\zeta,\theta_0,U,\delta$ and $g$.
+\end{theorem}
+\emph{The number $U_0$ is the same for all these densities.} Together with \cite[Theorem 1.1]{P} for small densities the leading energy of the Coulomb repulsion is reduced to the function $\mathsf f_d$, up to the accuracy $\zeta$, at one fixed large $U$ for every density up to $(1-\theta_0)\rho_*R^{-d}$, if $g$ is small depending on the density.
+
+For the other theorems we choose the places of the electrons at random with their joint law in the given state. The number $\#_{\mathsf c}$ of the missing electrons in a set $\mathsf c$ is the number of its sites minus the number of the electrons in it. The torus is divided into cubes $\mathsf c$ whose side is a power of two and lies between $\zeta\varrho R$ and $2\zeta\varrho R$. Energies in a window are defined with a kernel that is cut at short and at large distances,
+\[
+ \mathsf v_{K,\zeta'}(x)=\frac1{\sqrt\pi}\int_{K^{-2}}^{\zeta'^{-2}}e^{-s\abs x^2}\frac{\dd s}{\sqrt s}\le\frac1{\abs x},\qquad\mathsf v_{K,\zeta'}(x)\to\frac1{\abs x}\quad(K\to\infty,\ \zeta'\to0).
+\]
+For a cube $q$ of the side $K'$ and a set $A\subset q$ let $\mathcal F_q(A)$ be the area of the boundary of $A$, including the parts in the faces of $q$, plus one half of the double integral in \eqref{q:eq:classical} over $q\times q$, with $\mathsf v_{K,\zeta'}(x-y)$ in place of $\abs{x-y}^{-1}$.
+\begin{theorem}[Patterns]\label{q:thm:profile}
+For every $0<\zeta\le1$ and $0<\theta_0\le\frac12$ there are $K,\zeta'$ and $K_0'$, and for every $K'\ge K_0'$ there are $U_0$ and $\zeta''>0$ such that for every fixed $U\ge U_0$ and $\delta=\theta\rho_*R^{-d}$, $\theta_0\le\theta\le1-\theta_0$, there is $g_0>0$, and for every $0<g\le g_0$ there are $L_0$ and $\eta_0>0$, with the following property for $L\ge L_0$ and $\abs{\frac hN-\delta}\le\eta_0$. In every state with $N-h$ electrons and with an energy of at most $E_h^g+\zeta''N(gR)^{1/d}R^{-d-2}$ there is with a probability of at least $1-\zeta$ a set $E$ in the torus $(\R/\frac L{\varrho R}\Z)^d$ with
+\[
+ \sum_{\mathsf c}\Big|\#_{\mathsf c}-\rho_*R^{-d}\,\big|\mathsf c\cap\varrho RE\big|\Big|\le\zeta h,
+\]
+and a grid of cubes $q$ of the side $K'$ in this torus such that $\mathcal F_q(E\cap q)\le(\mathsf f_d(\theta)+\zeta)K'^d$ for all $q$, except for a part $\zeta$ of them.
+\end{theorem}
+\emph{So the phase rich in holes and the undoped phase form a pattern on the scale $\varrho R$, and in most windows it has nearly the smallest classical energy.} By Proposition~\ref{k:prop} $\mathsf f_d(\theta)-\zeta$ is a lower bound for this energy, for every set in the window. (If $K'$ does not divide the side of the torus, the cubes at the end of the grid are left out.)
+\begin{theorem}[Bubbles]\label{q:thm:bubbles}
+For every $0<\zeta\le1$ there is $c_\zeta>0$, and for every $0<\theta'\le c_\zeta$ there are $U_0$ and $\zeta''>0$ such that for every fixed $U\ge U_0$ and $\delta=(1-\theta')\rho_*R^{-d}$ there is $g_0>0$, and for every $0<g\le g_0$ there are $L_0$ and $\eta_0>0$, with the following property for $L\ge L_0$ and $\abs{\frac hN-\delta}\le\eta_0$. In every state with $N-h$ electrons and with an energy of at most $E_h^g+\zeta''N(gR)^{1/d}R^{-d-2}$ there are with a probability of at least $1-\zeta$ balls $M_1',\dots,M_n'$ in the torus $(\R/L\Z)^d$, all with the same radius $r_d\,\varrho R$ and with distances of at least $\varrho R/\zeta$ from each other, such that
+\begin{equation}\label{w:eq:bubbles}
+ \sum_{\mathsf c}\Big|\#_{\mathsf c}-\rho_*R^{-d}\,\Big|\mathsf c\setminus\bigcup_jM_j'\Big|\Big|\le\zeta\,\theta'\rho_*R^{-d}N .
+\end{equation}
+\end{theorem}
+\emph{So near the upper density the undoped phase forms bubbles in the phase rich in holes, and they have the same size and shape as the droplets at small density.} The error is small compared with the volume of the bubbles.
+
+\subsection{What the results do not say}\label{q:sec:notsay}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item We do not compute $\mathsf f_d(\theta)$, and we do not determine the optimal patterns. In particular, we do not prove that there are stripes or plates. This is an open question on the classical problem. Near the upper end of the interval, by Theorem~\ref{q:thm:bubbles}, and near the lower end, by \cite[Theorem 1.2]{P}, the phase with the small volume is close to a union of balls of one size. But we do not determine how these balls are arranged.
+\item We do not compute $U_0$ or $g_0$. The value of the surface tension $\sigma_d$ is not known, see \cite[Section 1.3]{G}, and so $\mathfrak b_d$ and $\varrho$ are not computed either. The accuracy $\zeta$ and the interval $[\theta_0,1-\theta_0]$ are given first, and $U$ has to be large depending on them. So at one fixed $U$ we do not reach the exact upper end $\delta_U$ of the interval in \eqref{q:eq:linear}. Then $g$ has to be small depending on $U$ and $\delta$. At one fixed $U$ we do not say that the error goes to zero for $g\to0$.
+\item The patterns are described on the scale $\zeta\varrho R$, by the number of the missing electrons, where empty and doubly occupied sites are counted with opposite signs. We do not say that the empty sites are connected on the scale of the lattice.
+\item In Theorem~\ref{q:thm:profile} the energy is nearly optimal in most windows of a fixed size. We do not say that the pattern is periodic, or that its form in one window determines the one in another window.
+\item We say nothing about superconductivity, about the spins, or about densities above the one of the dense phase.
+\end{enumerate}
+
+\subsection{Idea of the proof}
+\emph{Which errors are allowed.} $U$ and $\delta$ are fixed before $g$ goes to zero. So every error of the order $g\log\frac1g$ per site is harmless, also if its factor depends on $U$, because the main term is of the order $g^{1/d}$.
+
+\emph{The lower bound} (Section~\ref{b:sec}). In \cite{P} the Coulomb energy is cut at a large multiple $K\varrho R$ and at a small multiple $\zeta'\varrho R$ of the main scale. What is left out is not negative, up to a harmless error. The rest is estimated from below in every leaf of the contour expansion of \cite{N} by the energy of the set $\sfF$ of the full cubes. There the density had to be small at one place only, where the interaction with the background was estimated. Here we keep it. The energy of the surface comes from \cite{O}, in the form of the remark after \cite[Proposition 3.4]{O}, which needs no condition on the density, and the compactness theorem of \cite{G} leads to the classical problem in one window.
+
+\emph{The cut kernel} (Section~\ref{k:sec}). It remains to show that the classical energy with the cut kernel is not much smaller than the one with $1/\abs x$. It increases with $K$ and is bounded, so the part between two large ranges is small. From a nearly optimal set for the cut kernel we choose cubes at independent random places and with random rotations, and put them next to each other in a large torus. Then different cubes are not correlated, so in the mean only the energy of the mean charge is left between them. The mean charge is nearly constant, and a constant charge has no energy on the torus, because the potential has the mean zero. The part of this energy that belongs to pairs of points in the same cube has to be subtracted, and it is small in a large torus. \emph{So it is not necessary that the cubes are neutral, or that they have no dipole moments.} Inside of a cube the energies with both kernels are compared with a Fourier transform. The rotations are necessary for $d=3$.
+
+\emph{The upper bound} (Section~\ref{x:sec}). We divide the torus into boxes, and take independent states in them. In each box there is the true ground state of the dense phase in a scaled polytope, with an optimal shell at its surface, and the true undoped ground state in the rest. The number of the holes in a box is random. \emph{So only means have to be calculated, and no state has to be selected.} The total number of the holes fluctuates by $C\sqrt N$, and this costs $o(N)$. For the Coulomb energy no correlation between different places has to be known, because the kernel can be made positive by adding a constant.
+
+\emph{The patterns} (Section~\ref{w:sec}). If the energy is nearly the lowest one, then nearly all windows have nearly the lowest classical energy. For $\theta$ near one the complement of the set in such a window has nearly the smallest energy per volume for the problem without a background, and the results of \cite[Section 5]{P} on such sets can be used.
+
+\subsection{Related work}
+\emph{Physics.} Frustrated phase separation was proposed in \cite{EK}. The energies of drops and of layers in three dimensions are calculated in \cite{LCD}, and systems in two dimensions are discussed in \cite{OLD}. For phases whose densities can change, see also \cite{LCD,OLD,SK,JKS}.
+
+\emph{The classical problem.} For $d=3$ it is proved in \cite{AlbertiChoksiOtto} that the energy per volume has a limit for large cubes, which is the same for different boundary conditions, and that the energy of minimizers is uniformly distributed on large cubes. See \cite{Spadaro} for a diffuse interface. For small volume parts see \cite{KMN,EFK,FLS}, and for $d=2$ \cite{Muratov2010} with a screened interaction and \cite{Muratov} with the one used here. The optimal sets without a background are balls, by \cite{CG} for $d=3$ and by \cite{LuoWei,Muratov} for $d=2$. The idea to compare the Coulomb energy with the one in random domains, with a mean over translations and rotations, is known from \cite{GrafSchenker}, where the energy of charged particles is estimated from below by the energies in simplices. Lemma~\ref{k:lem:w} is an estimate of the same kind for cubes, with a relative error. The new step here is the converse one: we put independent samples together and get a periodic set, and so an upper bound for $\mathsf f_d(\theta)$.
+
+\emph{Lattice models.} For Ising models with competing interactions, periodic ground states are proved in \cite{GLL} for $d=1$, and with stripes or slabs in \cite{GS} for $d=2,3$ and a repulsion $\abs x^{-p}$ with $p>2d$, which decays much faster than the Coulomb repulsion. In \cite{GLS} it is proved for such models that a window that is chosen at random shows stripes or slabs with a high probability. This has a similar form as Theorem~\ref{q:thm:profile}. We know of no earlier result that derives a classical pattern problem with a Coulomb interaction, at all volume parts, from the Hamiltonian of electrons that all move with the same amplitude.
+
+\medskip
+\noindent\textbf{Notation.} We use the notation of \cite{P}. $C,c>0$ are constants that depend only on $d$, unless other parameters are given. They may change from line to line. If nothing else is said, lengths are measured in units of $R$ and energies in units of $R^{-2}$, $l=L/R$, $V=l^d$ and $m_0=R^2m_U$.
+
+
+\section{The classical problem with a background}\label{k:sec}
+\subsection{The energy per volume}
+Let $\gamma_3=4\pi$ and $\gamma_2=2\pi$, so that $\frac1{\abs x}$ has the Fourier transform $\gamma_d\abs k^{1-d}$ on $\R^d$. For $t>0$ let $\mathbb T_t=(\R/t\Z)^d$, and let $\mathsf v_t$ be the periodic Coulomb potential on it, which has the Fourier coefficients $\gamma_d\abs k^{1-d}$ for $k\in\frac{2\pi}t\Z^d\setminus\{0\}$ and the mean zero. As in \cite[Lemma 1.3]{P}, for $0<\abs x\le\frac t2$
+\begin{equation}\label{k:eq:vt}
+ \Big|\mathsf v_t(x)-\frac1{\abs x}\Big|\le\frac Ct,\qquad\text{and}\quad\mathsf v_t\ge-\frac Ct .
+\end{equation}
+For $0\le\theta\le1$ let
+\begin{equation}\label{k:eq:f}
+ \mathsf f_d(\theta)=\inf_{t>0}\ \inf_{E\subset\mathbb T_t,\ \abs E=\theta t^d}\ t^{-d}\Big[\Per(E)+\frac12\int_{\mathbb T_t}\int_{\mathbb T_t}(\one_E(x)-\theta)(\one_E(y)-\theta)\,\mathsf v_t(x-y)\dd x\dd y\Big] .
+\end{equation}
+If $t$ is replaced by a multiple of $t$ and $E$ by its periodic continuation, the energy per volume is the same. So one may assume that $t$ is large. A set and its complement have the same energy, so $\mathsf f_d(\theta)=\mathsf f_d(1-\theta)$.
+\begin{lemma}\label{k:lem:cont}
+$\mathsf f_d$ is continuous on $[0,1]$, positive on $(0,1)$, and $\mathsf f_d(\theta)/\theta\to e_d$ as $\theta\to0$.
+\end{lemma}
+The proof is at the end of this section. For $K\ge1\ge\zeta'>0$ let $\mathsf v=\mathsf v_{K,\zeta'}$ be the cut kernel of \cite[Section 4]{P}. For a cube $Q$ of the side $K'$ let
+\begin{equation}\label{k:eq:g}
+ \mathsf g_{K,\zeta',K'}(\theta)=\inf_{E\subset Q}\ K'^{-d}\Big[\Per(E)+\frac12\int_Q\int_Q(\one_E(x)-\theta)(\one_E(y)-\theta)\,\mathsf v(x-y)\dd x\dd y\Big] .
+\end{equation}
+\emph{Here the volume of $E$ is not prescribed.}
+\begin{proposition}\label{k:prop}
+For every $\zeta>0$ there are $K$, $\zeta'$ and $K_0'$, such that for all $K'\ge K_0'$ and all $0\le\theta\le1$
+\[
+ \mathsf g_{K,\zeta',K'}(\theta)\ge\mathsf f_d(\theta)-\zeta .
+\]
+\end{proposition}
+
+\subsection{Monotonicity}
+Let $\Theta(q)=\Gamma(\tfrac{d-1}2)^{-1}\int_0^{q^2/4}\tau^{\frac{d-3}2}e^{-\tau}\dd\tau$. This function increases from $0$ to $1$, and it is at least $c\,q^{d-1}$ for $q\le1$. The Fourier transform of $\mathsf v_{K,\zeta'}$ is, after the substitution $s=k^2/4\tau$,
+\begin{equation}\label{k:eq:hat}
+ \hat{\mathsf v}_{K,\zeta'}(k)=\gamma_d\abs k^{1-d}\big(\Theta(K\abs k)-\Theta(\zeta'\abs k)\big) .
+\end{equation}
+So it is positive, and it increases if $K$ increases or $\zeta'$ decreases. Let
+\[
+ \mathsf G_{K,\zeta'}(\theta)=\liminf_{K'\to\infty}\mathsf g_{K,\zeta',K'}(\theta) .
+\]
+\begin{lemma}\label{k:lem:mono}
+$\mathsf G_{K,\zeta'}(\theta)$ increases in $K$ and in $1/\zeta'$, it is at most $\mathsf f_d(\theta)$, and for fixed $K,\zeta'$ it is a Lipschitz function of $\theta$. Moreover $\mathsf g_{K,\zeta',K'}\ge\mathsf G_{K,\zeta'}-C_K/K'$.
+\end{lemma}
+\begin{proof}
+The monotonicity is clear from \eqref{k:eq:hat}. A change of $\theta$ by $\theta'$ changes the double integral by at most $C\theta'\norm{\mathsf v}_1K'^d$, and $\norm{\mathsf v}_1\le CK^{d-1}$. This is the Lipschitz bound. For the last claim we divide a very large cube into translates of $Q$, and put translates of one set $E\subset Q$ into all of them. The terms with points in two different cubes are at most $C_KK'^{d-1}$ for each cube, because $\mathsf v$ decays rapidly for $\abs x\ge K$.
+
+Let $E\subset\mathbb T_t$ be a set for \eqref{k:eq:f} and $u=\one_E-\theta$, which has the mean zero. Let $\mathsf v^{\rm per}$ be the sum of the translates of $\mathsf v$ by $t\Z^d$. By \eqref{k:eq:hat} the Fourier coefficients of $\mathsf v^{\rm per}$ for $k\ne0$ are at most those of $\mathsf v_t$. So the energy of the periodic continuation of $E$ with the kernel $\mathsf v$ is per volume at most the one in \eqref{k:eq:f}. If we restrict the periodic set to a cube $Q$ with the side $K'$, the error is at most $C_{K,t}K'^{d-1}$. This gives $\mathsf G_{K,\zeta'}\le\mathsf f_d$.
+\end{proof}
+
+\subsection{Random cubes}
+For $r\ge1$ let $Q_r=[0,r]^d$, and let
+\[
+ h_r(x)=\int_{SO(d)}r^{-d}\,\big|Q_r\cap(Q_r+Sx)\big|\dd S,\qquad\mathsf w_r(x)=\frac{h_r(x)}{\abs x} ,
+\]
+where $\dd S$ is the normalized Haar measure. If $u$ is a bounded function with compact support, then
+\begin{equation}\label{k:eq:slide}
+ \int_{\R^d}\int_{SO(d)}r^{-d}\int_{Q_r}\int_{Q_r}\frac{u(z+Sx)\,u(z+Sy)}{\abs{x-y}}\dd x\dd y\dd S\dd z=\int\!\!\int u(x)u(y)\,\mathsf w_r(x-y)\dd x\dd y .
+\end{equation}
+\begin{lemma}\label{k:lem:w}
+$0\le\hat{\mathsf w}_r(k)\le\gamma_d\abs k^{1-d}\big(1+\frac C{r\abs k}\big)$ and $\hat{\mathsf w}_r(k)\le Cr^{d-1}$.
+\end{lemma}
+\begin{proof}
+Let $m_r=(2\pi)^{-d}\hat h_r$. We have $m_r(p)=r^dm_1(rp)$, $m_r\ge0$, $\int m_r\dd p=h_r(0)=1$, and
+\[
+ m_1(p)=\int_{SO(d)}\prod_{i=1}^d\phi\big((Sp)_i\big)\dd S,\qquad\phi(\tau)=\frac1{2\pi}\Big(\frac{\sin(\tau/2)}{\tau/2}\Big)^2\le C\min(1,\tau^{-2}) .
+\]
+We claim $m_1(p)\le C(1+\abs p)^{-d-1}$. Let $\abs p\ge1$. At least one coordinate of $Sp$ is larger than $c\abs p$ and gives the factor $C\abs p^{-2}$. The integral of the product of the other $d-1$ factors over the directions is at most $C\abs p^{1-d}$, because $\int\min(1,\tau^{-2})\dd\tau<\infty$ for each of these coordinates. \emph{Without the mean over the rotations $m_1$ would decay only like $\abs p^{-2}$ in the directions of the axes. Then the lemma is false for $d=3$: plates that are parallel to the faces are cut by a cube into pieces with a charge of the order of the area of the face. In fact, for $k$ on an axis an integration by parts shows that the upper limit of $\abs k^2\hat{\mathsf w}_r(k)$ as $\abs k\to\infty$ would be larger than $4\pi$.}
+
+Now $\hat{\mathsf w}_r(k)=\gamma_d\int m_r(p)\abs{k-p}^{1-d}\dd p$. Since $m_r\le Cr^d$ and $\int m_r=1$, this is at most $Cr^d\cdot r^{-1}+Cr^{d-1}$, which is the second bound. For the first one let $n=r\abs k\ge1$. For $\abs p\le\frac12\abs k$ the mean of $\abs{k-p}^{1-d}$ and $\abs{k+p}^{1-d}$ is at most $\abs k^{1-d}(1+C\abs p^2/\abs k^2)$, and $m_r$ is an even function. This part of the integral is at most
+\[
+ \abs k^{1-d}\Big(1+\frac C{n^2}\int_{\abs q\le n}\abs q^2(1+\abs q)^{-d-1}\dd q\Big)\le\abs k^{1-d}\Big(1+\frac Cn\Big) .
+\]
+For $\abs p\ge\frac12\abs k$ we have $m_r(p)\le Cr^{-1}\abs p^{-d-1}$, and
+\[
+ \int_{\abs p\ge\frac12\abs k}\frac{\dd p}{r\abs p^{d+1}\abs{k-p}^{d-1}}=\frac C{r\abs k^d}=\frac Cn\abs k^{1-d} .
+\]
+For $n<1$ the first bound follows from the second one.
+\end{proof}
+\begin{proof}[Proof of Proposition \ref{k:prop}]
+We show first that for every fixed $\theta\in(0,1)$ the numbers $\mathsf G_{K,\zeta'}(\theta)$ converge to $\mathsf f_d(\theta)$ as $K\to\infty$ and $\zeta'\to0$. Let $0<\varepsilon\le\frac14$. In this proof $C$ depends only on $d$ and $\theta$. The numbers are chosen in the order $\varepsilon$, $\zeta'$, $K_2$, $r$, $t$, $K$, $K'$.
+
+\emph{Step 1, the choice.} Let $\zeta'\le1$ with $\zeta'^{d-1}\le\varepsilon$. By Lemma~\ref{k:lem:mono} there is $K_2$ with $\mathsf G_{K,\zeta'}\le\mathsf G_{K_2,\zeta'}+\varepsilon$ for all $K\ge K_2$. We write $\mathsf v_K=\mathsf v_{K,\zeta'}$. Let $K>K_2$, and let $E\subset Q$ be a set for which the bracket in \eqref{k:eq:g} is at most $(\mathsf G_{K,\zeta'}+\varepsilon)K'^d$, where $K'$ is as large as we like. Let $u=(\one_E-\theta)\one_Q$ and $V'=K'^d$, and
+\[
+ \mathsf A_K=\frac12\int\!\!\int u(x)u(y)\mathsf v_K(x-y)\dd x\dd y=\frac1{2(2\pi)^d}\int\hat{\mathsf v}_K\abs{\hat u}^2\dd k\le CV' .
+\]
+For large $K'$ also $\Per(E)+\mathsf A_{K_2}\ge(\mathsf G_{K_2,\zeta'}-\varepsilon)V'$. So
+\begin{equation}\label{k:eq:between}
+ \mathsf A_K-\mathsf A_{K_2}\le3\varepsilon V' .
+\end{equation}
+\emph{The energy between the ranges $K_2$ and $K$ is small.}
+
+\emph{Step 2, the kernel in a cube.} We claim that for $r\ge r_0(\varepsilon,K_2)$ and $K\ge K_0(\varepsilon,r)$
+\begin{equation}\label{k:eq:compare}
+ \frac12\int\!\!\int u(x)u(y)\,\mathsf w_r(x-y)\dd x\dd y\le\mathsf A_K+C\varepsilon V' .
+\end{equation}
+Let $a\le1$ with $\Theta(a)\le\frac12\Theta(1)$, and $k_1=a/K_2$.
+
+For $\abs k\ge k_1$ Lemma~\ref{k:lem:w} gives $\hat{\mathsf w}_r(k)\le(1+\varepsilon)\gamma_d\abs k^{1-d}$ if $r\ge C/(\varepsilon k_1)$, and $\Theta(K\abs k)\ge1-\varepsilon$ if $K$ is large. So
+\[
+ \hat{\mathsf w}_r(k)\le(1+C\varepsilon)\big(\hat{\mathsf v}_K(k)+\hat{\mathsf u}(k)\big),\qquad\hat{\mathsf u}(k)=\gamma_d\abs k^{1-d}\,\Theta(\zeta'\abs k) .
+\]
+Here $\mathsf u\ge0$ is the part of $\frac1{\abs x}$ with $s\ge\zeta'^{-2}$ in the integral over the Gaussian functions, so $\norm{\mathsf u}_1\le C\zeta'^{d-1}\le C\varepsilon$, and it contributes at most $C\varepsilon V'$.
+
+For $\frac1K\le\abs k\le k_1$ we have $\Theta(K\abs k)-\Theta(K_2\abs k)\ge\Theta(1)-\Theta(a)\ge c$. So $\hat{\mathsf w}_r(k)\le C\abs k^{1-d}\le C(\hat{\mathsf v}_K(k)-\hat{\mathsf v}_{K_2}(k))$, and by \eqref{k:eq:between} this part contributes at most $C\varepsilon V'$. (Here we have used $\hat{\mathsf w}_r\le C\min(\abs k^{1-d},r^{d-1})$, which follows from Lemma~\ref{k:lem:w}.)
+
+For $\abs k\le\frac1K$ we have $\hat{\mathsf v}_K(k)\ge cK^{d-1}$, if $\zeta'/K$ is small, and $\hat{\mathsf w}_r(k)\le Cr^{d-1}\le\varepsilon\hat{\mathsf v}_K(k)$ for large $K$. Since $\mathsf A_K\le CV'$, this proves \eqref{k:eq:compare}.
+
+\emph{Step 3, the samples.} Let $Q'\subset Q$ be the set of the points with a distance of more than $\sqrt d\,r$ from the complement of $Q$. We choose $z\in Q'$ and $S\in SO(d)$ at random with the uniform laws, and let $E_{z,S}=\{x\in Q_r:z+Sx\in E\}$. The mean of $\Per(E_{z,S})$ is at most $\frac{r^d}{\abs{Q'}}\big(\Per(E)+\frac{2d}r\abs E\big)$. Since $\frac1{\abs x}$ is of positive type, the inner double integral in \eqref{k:eq:slide} is not negative for every $z$ and $S$, and we may restrict $z$ to $Q'$. So for large $K'$ and $r\ge1/\varepsilon$, by \eqref{k:eq:slide} and \eqref{k:eq:compare},
+\begin{equation}\label{k:eq:sample}
+ \E\Big[\Per(E_{z,S})+\frac12\int_{Q_r}\int_{Q_r}\frac{(\one_{E_{z,S}}(x)-\theta)(\one_{E_{z,S}}(y)-\theta)}{\abs{x-y}}\dd x\dd y\Big]\le r^d\big(\mathsf G_{K,\zeta'}(\theta)+C\varepsilon\big) .
+\end{equation}
+Let $\beta=V'^{-1}\int u\dd x$. For every $x\in Q_r$ the mean of $\one_{E_{z,S}}(x)-\theta$ is $\beta$ up to an error of at most $Cr/K'$. We claim $\beta^2\le CK^{1-d}$ for large $K'$. In fact, let $\langle u_1,u_2\rangle$ be the scalar product with the kernel $\mathsf v_K$. Then $\langle u,\one_Q\rangle^2\le\langle u,u\rangle\langle\one_Q,\one_Q\rangle\le CV'\norm{\mathsf v_K}_1V'$, and $\langle u,\one_Q\rangle=\norm{\mathsf v_K}_1\beta V'+O(C_KK'^{d-1})$, with $\norm{\mathsf v_K}_1\ge cK^{d-1}$.
+
+\emph{Step 4, a periodic set.} Let $t=nr$ with a large integer $n$. We divide $\mathbb T_t$ into $n^d$ cubes $Q_j$ of the side $r$, and put independent samples $E_j$ of $E_{z,S}$ into them. Let $E'$ be their union and $u'=\one_{E'}-\theta$. Then $\Per(E')\le\sum_j\Per(E_j)$. The mean of $u'$ is $\bar u=\beta+O(r/K')$ at every point. \emph{The samples are independent, so the energy between two different cubes is in the mean the one of $\bar u$:}
+\[
+ \E\frac12\int\!\!\int u'u'\mathsf v_t=\sum_j\E\frac12\int_{Q_j}\!\int_{Q_j}u'u'\mathsf v_t+\frac12\int\!\!\int\bar u\bar u\mathsf v_t-\sum_j\frac12\int_{Q_j}\!\int_{Q_j}\bar u\bar u\mathsf v_t .
+\]
+The integral of $\mathsf v_t$ over the torus is zero, so the constant part of $\bar u$ does not contribute to the second term, which is at most $C_tr/K'$. By \eqref{k:eq:vt} the last sum is at least $-C\,n^dr^{2d}/t-C_tr/K'$, and in the first one $\mathsf v_t(x-y)$ can be replaced by $\abs{x-y}^{-1}$ with an error of at most $Cr^{2d}/t$ for each cube. With \eqref{k:eq:sample} the energy $\mathcal F(E')$ of $E'$, which is the bracket in \eqref{k:eq:f} with $\theta$ fixed, satisfies
+\[
+ t^{-d}\,\E\,\mathcal F(E')\le\mathsf G_{K,\zeta'}(\theta)+C\varepsilon+\frac{Cr^d}t+\frac{C_tr}{K'} .
+\]
+The volume of $E'$ has the mean $(\theta+\beta)t^d$ up to $Crt^d/K'$, and the variance is at most $n^dr^{2d}=t^dr^d$. We choose $t$ large depending on $\varepsilon$ and $r$, then $K$ large depending on $t$, and then $K'$. So by the inequalities of Markov, since $\mathcal F(E')\ge0$, there is a sample with
+\begin{equation}\label{k:eq:good}
+ t^{-d}\,\mathcal F(E')\le\mathsf G_{K,\zeta'}(\theta)+C\varepsilon,\qquad\big|\abs{E'}-\theta t^d\big|\le C_\varepsilon(tr)^{d/2} .
+\end{equation}
+
+\emph{Step 5, the volume.} Let $\mathsf m=\abs{\theta t^d-\abs{E'}}$ and first $\abs{E'}<\theta t^d$. The mean of $\abs{B\setminus E'}$ over the translations of a ball $B$ is at least $(1-\theta)\abs B$. So there is a ball $B$ with $\abs B\le\mathsf m/(1-\theta)$ and $\abs{B\setminus E'}=\mathsf m$. Let $E''=E'\cup B$ and $s=\one_{B\setminus E'}$. The perimeter grows by at most $C\mathsf m^{1-1/d}$. For $\eta>0$, since $\mathsf v_t$ is of positive type and by \eqref{k:eq:vt},
+\[
+ \frac12\int\!\!\int(u'+s)(u'+s)\mathsf v_t\le(1+\eta)\frac12\int\!\!\int u'u'\mathsf v_t+\Big(1+\frac1\eta\Big)\frac12\int\!\!\int ss\,\mathsf v_t,\qquad\int\!\!\int ss\,\mathsf v_t\le C\mathsf m^{2-1/d} .
+\]
+By \eqref{k:eq:good} $\mathsf m^{2-1/d}\le C_\varepsilon(tr)^{d-1/2}$, and this is small compared with $t^d$ for large $t$. If $\abs{E'}>\theta t^d$, we remove $E'\cap B$ for a ball in the same way, with $\theta$ in place of $1-\theta$. So with $\eta=\varepsilon$ we get a set $E''$ with $\abs{E''}=\theta t^d$ and
+\[
+ \mathsf f_d(\theta)\le t^{-d}\,\mathcal F(E'')\le\mathsf G_{K,\zeta'}(\theta)+C\varepsilon .
+\]
+With Lemma~\ref{k:lem:mono} this is the convergence for a fixed $\theta$. For $\theta=0$ and $\theta=1$ it is clear, since $\mathsf f_d=0$.
+
+\emph{Step 6, uniformity.} The functions $\mathsf G_{K,\zeta'}$ are continuous on $[0,1]$ and increase to $\mathsf f_d$, which is continuous by Lemma~\ref{k:lem:cont}. So by Dini's theorem the convergence is uniform, and Lemma~\ref{k:lem:mono} gives the claim.
+\end{proof}
+\begin{proof}[Proof of Lemma \ref{k:lem:cont}]
+As a supremum of continuous functions, $\mathsf f_d$ is lower semicontinuous on $(0,1)$, by the convergence for a fixed $\theta$, whose proof does not use this lemma. On the other hand let $E\subset\mathbb T_t$ be a set for $\theta$ with an energy per volume of at most $\mathsf f_d(\theta)+\varepsilon$. By Step 5, for this fixed $t$, it can be changed into a set with the volume $\theta't^d$, such that the energy changes by an amount that goes to zero as $\theta'\to\theta$. So $\mathsf f_d$ is also upper semicontinuous on $(0,1)$.
+
+\emph{Small $\theta$.} We put one translate of a bounded set $M$ with $\mathsf e(M)\le(e_d+\varepsilon)\abs M$ into the torus with $t^d=\abs M/\theta$. By \eqref{k:eq:vt} and since the integral of $\mathsf v_t$ is zero, the energy is at most $\mathsf e(M)+C\abs M^2/t$. So $\limsup\mathsf f_d(\theta)/\theta\le e_d+\varepsilon$, and $\mathsf f_d$ is continuous at $0$, and by symmetry at $1$. For the bound from below let $E\subset\mathbb T_t$ with $\abs E=\theta t^d$, where $t$ is as large as we like. As in the proof of Lemma~\ref{k:lem:mono} the energy does not increase if $\mathsf v_t$ is replaced by $\mathsf v^{\rm per}$. The volume of $E$ is exactly $\theta t^d$, so the energy is at least
+\[
+ \Per(E)+\frac12\int_E\int_E\mathsf v^{\rm per}(x-y)\dd x\dd y-\frac12\theta\norm{\mathsf v}_1\abs E\ge\Big(e(K,\zeta')-\frac Ct-C\theta K^{d-1}\Big)\abs E .
+\]
+Here we have cut $E$ at the faces of a cube of the side $t$ at a suitable place. With $t\to\infty$, $\theta\to0$ and \cite[Lemma 4.5]{P} we get $\liminf\mathsf f_d(\theta)/\theta\ge e_d$.
+
+\emph{$\mathsf f_d$ is positive.} Let $0<\theta<1$, and assume that there are sets $E_i\subset\mathbb T_{t_i}$, $t_i\to\infty$, whose energy per volume goes to zero. Then $t_i^{-d}\Per(E_i)\to0$. So for every $r$, and for all $z\in\mathbb T_{t_i}$ except for a part of the volume that goes to zero, the set $E_i$ or its complement fills the ball $B_r(z)$ up to a volume that goes to zero. Let $u_i=\one_{E_i}-\theta$. For these $z$ and for $1\le s\le2$ the numbers $\int e^{-2s\abs{y-z}^2}u_i(y)\dd y$ have an absolute value of at least $c\min(\theta,1-\theta)$, if $r$ is large. By the positivity of the Gaussian functions, as in \cite[(4.2)]{P}, the Coulomb energy is at least $c$ times the integral of the squares of these numbers over $z$ and $1\le s\le2$. So it is at least $c\min(\theta,1-\theta)^2t_i^d$, a contradiction.
+\end{proof}
+
+
+\section{The upper bound at every density}\label{x:sec}
+\begin{theorem}\label{x:thm}
+Let $d=2$ or $3$. For every $0<\zeta\le1$ and $0<\theta_0\le\frac12$ there is $U_0$, and for every $U\ge U_0$ and every density $\delta=\theta\rho_*R^{-d}$ with $\theta_0\le\theta\le1-\theta_0$ there is $g_0>0$, such that for $0<g\le g_0$
+\[
+ \limsup_{L\to\infty,\ h/N\to\delta}\ \Big(\frac RL\Big)^d\big[R^2(E^g_h-E_0+2dh)-m_0h\big]\ \le\ \frac{\sigma_d}\varrho\,\big(\mathsf f_d(\theta)+\zeta\big) .
+\]
+\end{theorem}
+We divide $\Lambda$ into boxes and take the product of independent states in them. In each box there is the dense phase in a set that belongs to a nearly optimal set of the classical problem, and the undoped phase in the rest. \emph{The states in the boxes are mixtures, and the number of the holes in a box is not fixed, only its mean.} So all energies are means that can be calculated directly.
+
+\subsection{A random number of holes}
+\begin{lemma}\label{x:lem:mix}
+Let $U$, $0<g\le1$ and a power of two $\mathsf T$ be fixed, and let $\omega_{\mathsf B}$ be a state on a box $\mathsf B$ of the side $\mathsf T$ that commutes with the number of the electrons, and whose charge has the mean value $\delta\mathsf T^d$ with $0<\delta\le\frac14$. For $L=2^k\mathsf T$ let $\omega$ be the product of the translates of $\omega_{\mathsf B}$ in the boxes of $\Lambda$. Then for $L\to\infty$ and $h/N\to\delta$
+\[
+ E_h^g\le\langle H\rangle_\omega+\frac g2\sum_{x,y\in\Lambda}\langle q_xq_y\rangle_\omega\,v_L(x-y)+Cgh+o(N) .
+\]
+\end{lemma}
+\begin{proof}
+$\omega$ is a mixture of states with fixed numbers $h'$ of holes. Let $\mathsf p_{h'}$ be their probabilities. The charges of the boxes are independent, so $h'$ has the mean $\delta N$ and a variance of at most $\mathsf T^dN$, and $\E\abs{h'-h}=o(N)$. By \cite[(3.1)]{P} the right side without the last two terms is $\sum_{h'}\mathsf p_{h'}\langle H_g\rangle_{h'}$, up to $Cg\,\E h'^2/N\le Cgh+o(N)$, where $\langle H_g\rangle_{h'}\ge E^g_{h'}$ is the energy in the sector with $h'$ holes. By \cite[Lemma 3.2]{P} $E_{h'}^g\ge E_h^g-C(1+U)\abs{h-h'}$ for $0\le h'\le\frac N2$. The other sectors, with $h'<0$ or $h'>\frac N2$, have together a probability of at most $C_\delta\mathsf T^d/N$ by Chebyshev's inequality. For all $\abs{h'}\le N$ the \emph{lowest} energy $E_{h'}^g$ of the sector lies between $-CN$ and $C(1+U)N$. So these sectors contribute $O(1)$ to the comparison, for fixed $U$, $\delta$ and $\mathsf T$.
+\end{proof}
+
+\subsection{Polytopes}
+For $t>0$ and a polytope $W\subset(0,1)^d$ let
+\[
+ \mathcal F^t(W)=\frac{\abs{\partial W}}t+\frac{t^{d-1}}2\int_W\int_W\mathsf v_1(x-y)\dd x\dd y .
+\]
+Here $\mathsf v_1$ is the periodic Coulomb potential for the side one, and $\abs{\partial W}$ contains the parts of the boundary in the faces of the cube. Since the integral of $\mathsf v_1$ is zero and $\mathsf v_t(x)=t^{-1}\mathsf v_1(x/t)$, this is at least the energy per volume in \eqref{k:eq:f} for the set $tW$ and for $\theta=\abs W$.
+\begin{lemma}\label{x:lem:poly}
+For every $\zeta_1>0$ there is $t_*\ge1$, which depends on $\zeta_1$, $\theta_0$ and $d$, such that for every $\theta$ with $\frac12\theta_0\le\theta\le1-\frac12\theta_0$ there is a finite set $\mathcal P_\theta$ of polytopes $W\subset(0,1)^d$ with $\abs W=\theta$, such that for every $t\in[t_*,2t_*]$ one of them satisfies $\mathcal F^t(W)\le\mathsf f_d(\theta)+\zeta_1$.
+\end{lemma}
+\begin{proof}
+For every $\theta_1$ in this interval there are $t_1$ and $E\subset\mathbb T_{t_1}$ with $\abs E=\theta_1t_1^d$ and an energy per volume of at most $\mathsf f_d(\theta_1)+\frac18\zeta_1$. By Step 5 of the proof of Proposition~\ref{k:prop} and the continuity of $\mathsf f_d$ there is for every $\theta$ in a neighborhood of $\theta_1$ a set in the same torus with the volume $\theta t_1^d$ and an energy per volume of at most $\mathsf f_d(\theta)+\frac14\zeta_1$. The interval is compact, so finitely many $t_1$ are enough. Each of these sets can be approximated by polytopes in the torus with the same volume, with convergence of the perimeter and of the Coulomb energy.
+
+Let $E$ be such a polytope with $\frac12\zeta_1$ in place of $\frac14\zeta_1$. For $t\ge t_*$ let $n=\lfloor t/t_1\rfloor$, and let $W$ be the part in $(0,1)^d$ of the periodic continuation of $E$, scaled by the factor $1/(nt_1)$. We have $t=snt_1$ with $1\le s\le1+\frac1n$. So $\mathcal F^t(W)$ is the sum of the perimeter of $E$ times $s^{-1}$, its Coulomb energy times $s^{d-1}$, both per volume, and at most $\frac{2d}t$ for the faces of the cube. For large $t_*$ this is at most $\mathsf f_d(\theta)+\zeta_1$. For $t\le2t_*$ there are only finitely many numbers $n$.
+\end{proof}
+\emph{The choice of the sets.} Let $\zeta_1$ be small depending on $\zeta$, and $t_*$ as in the lemma. The functions $\mathsf v_1(sz)$ converge to $\mathsf v_1(z)$ in $L^1((-1,1)^d)$ as $s\to1$. So there is $\varepsilon_1>0$ with $(1-2\varepsilon_1)^d\ge1-\theta_0$, which depends on $\zeta_1$, $\theta_0$ and $t_*$, such that for $1-2\varepsilon_1\le s\le1$, for all $W\subset(0,1)^d$ and all $t\le2t_*$
+\begin{equation}\label{x:eq:scale}
+ \frac{t^{d-1}}2\Big|\int_{sW}\int_{sW}\mathsf v_1(x-y)\dd x\dd y-\int_W\int_W\mathsf v_1(x-y)\dd x\dd y\Big|\le\zeta_1,\qquad\abs{\mathsf f_d(\theta)-\mathsf f_d(s^{-d}\theta)}\le\zeta_1 ,
+\end{equation}
+the second one for $\theta_0\le\theta\le1-\theta_0$. We choose finitely many numbers $\theta_j$ in $[\theta_0,1-\frac12\theta_0]$ such that every $\theta$ in $[\theta_0,1-\theta_0]$ is of the form $s^d\theta_j$ with $1-2\varepsilon_1\le s\le1-\varepsilon_1$. Let $\mathcal P$ be the union of the sets $\mathcal P_{\theta_j}$. \emph{This is a finite set of polytopes, which depends only on $\zeta_1$, $\theta_0$ and $d$. So $U_0$ may depend on it.}
+
+\subsection{The state in one box}
+For $x\in(-\mathsf T,\mathsf T)^d$ let $k_{\mathsf T}(x)=v_{\mathsf T}(x)-\frac1{\abs x}$ if $x\ne0$, and $k_{\mathsf T}(0)=\tau_d/\mathsf T$ with the number $\tau_d$ in \cite[Lemma 1.3]{P}.
+\begin{proposition}\label{x:prop:box}
+For every $\zeta_2>0$ there is $U_0$, and for every $U\ge U_0$ there is $\lambda_0$, such that the following holds for every $W\in\mathcal P$, every $s\in[1-2\varepsilon_1,1-\varepsilon_1]$ and every power of two $\mathsf T=\lambda R$ with $\lambda\ge\lambda_0$. There is a state $\omega_{\mathsf B}$ on a box $\mathsf B$ of the side $\mathsf T$, which commutes with the number of the electrons, such that its charge has exactly the mean value $\bar q=\rho_*s^d\lambda^d\abs W$, and
+\begin{gather}
+ R^2\big(\langle H_{\mathsf B}\rangle-e_0\mathsf T^d+2d\,\bar q-m_U\bar q\big)\le\big(\sigma_d\abs{\partial W}+\zeta_2\big)\lambda^{d-1},\label{x:eq:boxH}\\
+ R\sum_{x\ne y}\frac{\langle q_xq_y\rangle}{\abs{x-y}}+R\sum_{x,y}\langle q_x\rangle\langle q_y\rangle\,k_{\mathsf T}(x-y)\le\rho_*^2\lambda^{2d-1}\Big(\int_{sW}\int_{sW}\mathsf v_1(x-y)\dd x\dd y+\zeta_2\Big),\label{x:eq:boxW}
+\end{gather}
+where $x,y$ run over the sites of $\mathsf B$.
+\end{proposition}
+\begin{proof}
+The numbers are chosen in the order $\zeta_2$, $\zeta_3$, $\nu$, the numbers of \cite[Section 2]{O}, $U$, $\ell$, $K_1$, $\lambda$. $C_\bullet$ stands for numbers that may depend on all of them except for $\lambda$.
+
+\emph{Step 1, the dense part.} By Step 1 of the proof of \cite[Lemma 3.3]{P} the constructions in \cite[Section 2]{O} hold for the polytope $W$. For a size $\lambda'$ let $\Xi_{\lambda'}$ be the mean over the translations of $\Phi_0$ and over $I$ of the states in \cite[Lemma 2.4]{O}, for a small number $\zeta_3$, and $\Omega_{\lambda'}$ the set of its sites. It lies in a neighborhood of $\lambda'RW$ with the radius $C_\bullet$. By the proof of that lemma
+\[
+ \cE_O(\Xi_{\lambda'})\le(\sigma_d\abs{\partial W}+\zeta_3)\lambda'^{d-1},\qquad\big|\bar q_{\lambda'}-\rho_*\lambda'^d\abs W\big|\le\zeta_3\rho_*\lambda'^d\abs W ,
+\]
+where $\bar q_{\lambda'}$ is the mean charge. \emph{We do not choose a translation, a set $I$ or a value of the charge.} By Step 5 of the proof of \cite[Lemma 3.3]{P} there is a state in the original variables, which we call $\Xi_{\lambda'}$ again, with the same mean charge and
+\begin{equation}\label{x:eq:dense}
+ R^2\big(\langle H_{\Omega_{\lambda'}}\rangle-e_0\#\Omega_{\lambda'}+2d\,\bar q_{\lambda'}-m_U\bar q_{\lambda'}\big)\le(\sigma_d\abs{\partial W}+2\zeta_3)\lambda'^{d-1} .
+\end{equation}
+
+\emph{Step 2, the rest.} Let $\Omega_{\lambda'}\subset\mathsf B$ and $A=\mathsf B\setminus\Omega_{\lambda'}$. As in Step 2 of the proof of \cite[Theorem 3.1]{P} let $\Psi_1$ be the ground state without holes on a very large torus. Let $\Psi_A$ be the mean of the restriction of $\Psi_1$ to $A$ and of its image under \cite[(2.1)]{P}. \emph{We do not change its charge.} The mean charge is zero at every site, and since \cite[(2.1)]{P} maps $H$ to $H+U\sum_xq_x$, both parts have the same energy, which is at most $\#A\,e_0+CJ\#\partial A+o(1)$, see Step 3 there. We have $\#\partial A\le C_{\mathcal P}\,(\lambda R)^{d-1}$ and $R^2J=R^{-d}$. So this costs at most $C_{\mathcal P}R^{-1}\lambda^{d-1}$ in units of $R^{-2}$.
+
+\emph{Step 3, the mean charge.} Let $\lambda_\pm^d=(1\pm2\zeta_3)s^d\lambda^d$. For small $\zeta_3$ we have $\bar q_{\lambda_-}\le\bar q\le\bar q_{\lambda_+}$, and $\lambda_+\le(1-\frac12\varepsilon_1)\lambda$, so $\Omega_{\lambda_-}$ and $\Omega_{\lambda_+}$ lie in $\mathsf B$ after the same translation of at most $C_\bullet$, for large $\lambda$. Let $\omega_{\mathsf B}$ be the convex combination of the two states $\Xi_{\lambda_\pm}\otimes\Psi_{A_\pm}$ whose mean charge is $\bar q$. The left side of \eqref{x:eq:boxH} is an affine function of the state, and the hops between $\Omega_{\lambda_\pm}$ and $A_\pm$ have the mean value zero, because both factors commute with the number of the electrons. So \eqref{x:eq:boxH} follows from \eqref{x:eq:dense} and Step 2 for small $\zeta_3$ and large $U$.
+
+\emph{Step 4, the charges of small cubes.} Let $\mathsf k$ be the cubes of a grid with the side $\ell$ in units of $R$. All estimates of this step are for the mean over the construction in Step 1, and not for a fixed set $I$ or a fixed charge. We say that $\mathsf k$ is inside, if for all realizations of $I$ it lies in $I$ with a distance of at least $5$ from the surface. The surface of $I$ moves by at most $C_\bullet$, so the other cubes lie in a layer with a thickness of at most $C_\bullet$ at the surface. By \cite[(3.3)]{P} $\E\,q_{\mathsf k}^2\le(1+C\nu)\rho_*^2\abs{\mathsf k}^2$ for these cubes and $\ell\ge\ell_U$, in the transformed variables. The circuit changes $q_{\mathsf k}$ by an operator with a norm of at most $CU^{-1}(\ell R)^{d-1}$, see \cite[(2.2)]{N}, and this is at most $\nu\abs{\mathsf k}$ for large $\ell$. So the same estimate holds for the original variables, with another $C$. In particular
+\begin{equation}\label{x:eq:cubes}
+ \langle q_{\mathsf k}^2\rangle\le(1+C\nu)\rho_*^2\abs{\mathsf k}^2,\qquad\abs{\langle q_{\mathsf k}\rangle}\le(1+C\nu)\rho_*\abs{\mathsf k} .
+\end{equation}
+
+\emph{Step 5, the Coulomb energy.} The sites of $\Omega_{\lambda_\pm}$ that do not lie in a cube inside are at most $C_\bullet\lambda^{d-1}$. We have $\abs{q_x}\le1$ and $\abs{k_{\mathsf T}(z)}\le C\sum_{\boldsymbol e}\abs{z-\mathsf T\boldsymbol e}^{-1}$, where the sum runs over the vectors $\boldsymbol e\ne0$ with components $0,\pm1$. So the pairs with one of these sites, and the pairs with $\abs{x-y-\mathsf T\boldsymbol e}\le K_1\ell R$ for one $\boldsymbol e$, including $\boldsymbol e=0$, contribute at most $C_\bullet(\lambda^{2d-2}+\lambda^d)$ to all sums below.
+
+The points $x,y\in A_\pm$ give at most $C_\bullet\lambda^d\log\lambda$ in the first sum of \eqref{x:eq:boxW}, by \cite[Lemma 2.2]{P}. Pairs with $x\in\Omega_{\lambda_\pm}$ and $y\in A_\pm$ do not contribute, because the state is a product and $\langle q_y\rangle=0$. For the pairs in $\Omega_{\lambda_\pm}$ we use $q_{\mathsf k}q_{\mathsf k'}\le\frac12(q_{\mathsf k}^2+q_{\mathsf k'}^2)$ and \eqref{x:eq:cubes} as in Step 3 of the proof of \cite[Lemma 3.3]{P}. The kernel $1/\abs{x-y}$ is positive, so the first sum in \eqref{x:eq:boxW} is at most
+\[
+ (1+C\nu)\,\rho_*^2\lambda^{2d-1}\int_{sW}\int_{sW}\frac{\dd x\dd y}{\abs{x-y}}+\zeta_4\lambda^{2d-1},
+\]
+where $\zeta_4$ is as small as we like. (The scaled sets $\lambda_\pm\lambda^{-1}W$ differ from $sW$ by a volume that goes to zero as $\zeta_3\to0$, since $\mathcal P$ is finite.)
+
+In the second sum we use a constant $C_1$ with $k_{\mathsf T}+C_1/\mathsf T\ge0$ on $(-\mathsf T,\mathsf T)^d$. It exists by \cite[Lemma 1.3]{P}. By the second estimate in \eqref{x:eq:cubes}, which holds also for the mean of the two states, and since this kernel is positive and nearly constant on the pairs of cubes that are left,
+\begin{multline*}
+ R\sum_{x,y}\langle q_x\rangle\langle q_y\rangle\Big(k_{\mathsf T}(x-y)+\frac{C_1}{\mathsf T}\Big)\\
+ \le(1+C\nu)\rho_*^2\lambda^{2d-1}\int_{sW}\int_{sW}\Big(\mathsf v_1(x-y)-\frac1{\abs{x-y}}+C_1\Big)\dd x\dd y+\zeta_4\lambda^{2d-1} .
+\end{multline*}
+\emph{The sum of all $\langle q_x\rangle$ is exactly $\bar q$.} So the constant contributes exactly $R\frac{C_1}{\mathsf T}\bar q^2=C_1\rho_*^2\lambda^{2d-1}\abs{sW}^2$ to the left side, and the same number, multiplied by $1+C\nu$, stands on the right side. After the subtraction at most $C\nu\,C_1\rho_*^2\lambda^{2d-1}\abs{sW}^2$ is left. The sum of the two estimates is \eqref{x:eq:boxW}, if $\nu$ and $\zeta_4$ are small.
+\end{proof}
+\emph{No correlation between different small cubes has to be known. This is also true with the background, because the kernel can be made positive by a constant, and the mean number of the holes is exact.}
+
+\subsection{Proof of Theorem \ref{x:thm}}
+Let $\theta=s^d\theta_j$ as above. For given $g$ let $\mathsf T$ be the power of two for which $t=\mathsf T/(\varrho R)$ lies in $[t_*,2t_*)$, and $W\in\mathcal P_{\theta_j}$ a polytope for this $t$. Let $\lambda=\mathsf T/R=t\varrho$, and $\omega_{\mathsf B}$ the state in Proposition~\ref{x:prop:box}. Its mean charge is $\rho_*s^d\theta_j\lambda^d=\delta\mathsf T^d$. Let $\omega$ be the product state for $L=2^k\mathsf T$. We use Lemma~\ref{x:lem:mix}. The hops between different boxes have the mean value zero, so $\langle H\rangle_\omega=(L/\mathsf T)^d\langle H_{\mathsf B}\rangle$.
+
+\emph{The Coulomb energy.} Let $\bar q_x=\langle q_x\rangle_\omega$. If $x$ and $y$ lie in different boxes, $\langle q_xq_y\rangle=\bar q_x\bar q_y$. Therefore
+\[
+ \sum_{x\ne y}\langle q_xq_y\rangle v_L(x-y)=\Big(\frac L{\mathsf T}\Big)^d\Big[\sum_{x\ne y\in\mathsf B}\big(\langle q_xq_y\rangle-\bar q_x\bar q_y\big)v_L(x-y)+\sum_{x\in\mathsf B,\,y\in\Lambda,\,x\ne y}\bar q_x\bar q_y\,v_L(x-y)\Big] .
+\]
+In the first sum $v_L(x-y)$ goes to $\abs{x-y}^{-1}$ for $L\to\infty$ at a fixed $\mathsf T$, by \cite[Lemma 1.3]{P}. In the second sum $\bar q_y$ is periodic with the period $\mathsf T$. The sum of $v_L$ over the translations by $\mathsf T\Z^d$ is $v_{\mathsf T}$ at the points that do not belong to $\mathsf T\Z^d$, and without the term at zero the sum of $v_L$ over the points of $\mathsf T\Z^d$ is $\tau_d(\frac1{\mathsf T}-\frac1L)$. So the bracket converges to the left side of \eqref{x:eq:boxW}, divided by $R$.
+
+\emph{The sum.} By \cite[(4.1)]{P} $R^2\cdot\frac g2\cdot\frac1R\,\rho_*^2\lambda^{2d-1}=\frac{\sigma_d}{2\varrho^d}\lambda^{2d-1}=\frac{\sigma_d}\varrho\cdot\frac{t^{d-1}}2\,\lambda^d$. The term $Cgh$ is $o(1)\frac V\varrho$ for $\varrho\to\infty$, since $R^2gh=C_Uh\varrho^{-d}$. So with $e_0N=E_0+o(N)$, \eqref{x:eq:boxH}, \eqref{x:eq:boxW} and \eqref{x:eq:scale} the upper limit in the theorem is at most
+\[
+ \frac{\sigma_d}\varrho\Big(\frac{\abs{\partial W}}t+\frac{t^{d-1}}2\int_W\int_W\mathsf v_1(x-y)\dd x\dd y+\zeta_1+C_{t_*}\zeta_2+o(1)\Big)\le\frac{\sigma_d}\varrho\big(\mathsf f_d(\theta_j)+2\zeta_1+C_{t_*}\zeta_2+o(1)\big) ,
+\]
+and $\mathsf f_d(\theta_j)\le\mathsf f_d(\theta)+\zeta_1$. We choose $\zeta_1$, then $\zeta_2$ small depending on $t_*$, then $U_0$, and for given $U$ and $\delta$ at last $g$ small, so that $\lambda\ge\lambda_0$.\qed
+
+
+\section{The lower bound at every density}\label{b:sec}
+We use the notation of \cite[Section 4]{P}. Now the density of the holes is not small. Let $\theta=\delta R^d/\rho_*$. This is the part of the volume that the dense phase fills, if the two phases have the densities $0$ and $\rho_*R^{-d}$.
+\begin{theorem}\label{b:thm}
+Let $d=2$ or $3$. For every $0<\zeta\le1$ and $0<\theta_0\le\frac12$ there is $U_0$, and for every $U\ge U_0$ and every density $\delta=\theta\rho_*R^{-d}$ with $\theta_0\le\theta\le1-\theta_0$ there is $g_0>0$, such that for $0<g\le g_0$
+\[
+ \liminf_{L\to\infty,\ h/N\to\delta}\ \Big(\frac RL\Big)^d\big[R^2(E^g_h-E_0+2dh)-m_0h\big]\ \ge\ \frac{\sigma_d}\varrho\,\big(\mathsf f_d(\theta)-\zeta\big) .
+\]
+\end{theorem}
+By \cite[Theorem 7.1]{N} the bracket is $R^2(E_h^g-E_h)+o(V)$ for large $U$, so this is the energy that the Coulomb repulsion costs. The proof is the one of \cite[Theorem 4.1]{P} with three changes.
+
+\emph{First change, the leaves.} In the last step of the proof of \cite[Proposition 4.4]{P} we do not estimate the interaction with the background. So for $\bar\rho\le\rho_*$, every leaf and every $X$ in its support
+\begin{equation}\label{b:eq:leaf}
+ R^2\,\mathsf W_{\rm sm}(X)\ge\mathcal U(\rho_*\one_\sfF-\bar\rho)-C\,\mathsf M\Big[\big(h-\rho_*v(\sfF)\big)_++\Big(b+\frac{\ell_k}{\zeta'\varrho}\Big)h+\mathsf P(X)\Big] .
+\end{equation}
+\emph{This was the only place where the density had to be small.} The statements of \cite[Propositions 3.4 and 5.2]{O} contain the condition $l\ge Ch^{1/d}$, which is a bound for $h/V$. But we use them, as in \cite[Section 4]{P}, in the form of the remark after the first one, for states with $X_f\le C_3h/\varrho$. There $h^{1-1/d}$ is replaced by $h/\varrho$, and the condition is $l\ge C\varrho$. It holds for large $L$ at every density.
+
+\emph{Second change, the continuum.} For a cube $Q$ and a set $O\subset\R^d$ let
+\[
+ \mathcal U_Q(O)=\frac{\sigma_d}{2\varrho^d}\int\!\!\int(\one_O-\theta\one_Q)(x)\,(\one_O-\theta\one_Q)(y)\,\mathsf v_\varrho(x-y)\dd x\dd y\ge0 .
+\]
+\begin{proposition}\label{b:prop:cont}
+For all $K,\zeta',K_0',C_0$ and $\zeta_1>0$ there are $\varrho_0$ and $C'$, such that the following holds for $\varrho\ge\varrho_0$, $0\le\theta\le1$ and every cube $Q$ of a side $l\ge C'\varrho$. For every state $(\Gamma,P)$ of the continuum with $\rho+t\le C_0$ and $\abs O\le4l^d$
+\[
+ \cX(\Gamma,P)+\mathcal U_Q(O)\ \ge\ \frac{\sigma_d}\varrho\Big(\inf_{K'\ge K_0'}\mathsf g_{K,\zeta',K'}(\theta)-\zeta_1\Big)\,l^d-C_K\,\varrho^{-1}\abs{O\setminus Q} .
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1, cubes.} If $O$ is replaced by $O\cap Q$ in $\mathcal U_Q$, this number changes by at most $C_K\varrho^{-1}\abs{O\setminus Q}$, because the potential of a function with values in $[-1,1]$ is bounded by $C\varrho^{d-1}K^{d-1}$. We divide $\R^d$ by a grid of cubes $q$ of the side $K'\varrho$ as in Step 1 of the proof of \cite[Proposition 4.6]{P}, with the functions $\varphi_q$ and the states $\Gamma_q$ with the sets $O_q$. For a suitable translation of the grid
+\[
+ \sum_q\cX(\Gamma_q)\le\cX(\Gamma)+\frac{C(1+C_0)}{K'\varrho}\abs O .
+\]
+The terms of $\mathcal U_Q$ with points in two different cubes are, after scaling with $\varrho$, at most $\int\abs z\,\mathsf v(z)\dd z\cdot CK'^{d-1}\le CK^dK'^{d-1}$ for each cube. So with $\mathcal U_q(O_q)$ for the cubes $q\subset Q$
+\[
+ \mathcal U_Q(O\cap Q)\ge\sum_{q\subset Q}\mathcal U_q(O_q)-\frac{\sigma_d}\varrho\Big(\frac{CK^d}{K'}+\frac{C_{K,K'}\varrho}l+\frac{C_K}{\varrho}\Big)l^d .
+\]
+The second error comes from the cubes that meet the boundary of $Q$, and the third one from the points of $O_q$ outside of $q$. The other cubes have $\cX(\Gamma_q)\ge0$ and can be left out. We take $K'\ge K_0'$ large depending on $K,C_0,\zeta_1$, and then $\varrho$ and $l/\varrho$ large. So it is enough to show for one cube
+\begin{equation}\label{b:eq:cube}
+ \cX(\Gamma_q)+\mathcal U_q(O_q)\ge\frac{\sigma_d}\varrho\Big(\mathsf g_{K,\zeta',K'}(\theta)-\frac{\zeta_1}2\Big)(K'\varrho)^d\qquad\text{for large }\varrho .
+\end{equation}
+
+\emph{Step 2, one cube.} Otherwise there are $\varrho_i\to\infty$, $\theta_i\to\theta$ and states $\Gamma_i$ with sets $O_i$ in cubes of the side $K'\varrho_i+2$ for which \eqref{b:eq:cube} is false. Since $\mathcal U_q\ge0$ and $\mathsf g\le C$, we have $\cX(\Gamma_i)\le C_{K'}\varrho_i^{d-1}$. As in Step 2 of the proof of \cite[Proposition 4.6]{P}, for a subsequence the sets $\varrho_i^{-1}O_i$ converge in $L^1$ to a set $E$ in a closed cube of the side $K'$, with $\sigma_d\Per(E)\le\liminf\varrho_i^{1-d}\cX(\Gamma_i)$. (The set $E$ may be empty.) The kernel $\mathsf v$ is bounded, so $\varrho_i^{1-d}\,\mathcal U_q(O_i)$ converges to $\frac{\sigma_d}2\int\!\int(\one_E-\theta)(\one_E-\theta)\mathsf v$ on the cube. So the bracket in \eqref{k:eq:g} for $E$ is at most $(\mathsf g_{K,\zeta',K'}(\theta)-\frac{\zeta_1}2)K'^d$, where we have used that $\mathsf g$ is continuous in $\theta$. This is a contradiction.
+\end{proof}
+\emph{Third change, the end.} We choose $K,\zeta',K_0'$ by Proposition~\ref{k:prop} for a small number $\zeta_1$ in place of $\zeta$, then $\eta$, then $\zeta_2$ and $b$ small depending on $K$ and $\theta_0$, then $U$, and at last $g$ small depending on $U$ and $\delta$. We may assume that the bracket in the theorem, $\Delta$ in \cite[(4.8)]{P}, is at most $C\varrho^{-1}V\le C_{\theta_0}h/\varrho$, because $\mathsf f_d\le C$. So Steps 1 to 3 of the proof of \cite[Theorem 4.1]{P} hold without a change, with a number $C_3$ that depends on $\theta_0$. Let $Q$ be the cube of the side $l$ that we get if the torus is cut open. In \cite[(4.10)]{P} $\E\abs{O^{\rm c}\triangle\sfF}\le\zeta_2h$ and $\sfF\subset Q$, so also $\E\abs{O^{\rm c}\setminus Q}\le\zeta_2h$. If $\sfF$ is replaced by $O^{\rm c}$ and the periodic kernel by $\mathsf v_\varrho$ on $\R^d$, the energy $\mathcal U$ changes in the mean by at most $C\mathsf M\zeta_2h+C\mathsf M\frac{K\varrho}lV+C\frac{\sigma_d}\varrho K^{d-1}\frac{\abs{\bar\rho-\theta\rho_*}}{\rho_*}V$, and the last two terms go to zero for $L\to\infty$, relative to $V$. So with \eqref{b:eq:leaf} and Proposition~\ref{b:prop:cont}
+\[
+ \Delta\ge(1-\eta)\,\E\big[\cX(\Gamma^{\rm c},P^{\rm c})+\mathcal U_Q(O^{\rm c})\big]-C_{\theta_0}\big(\zeta_2+K^{d-1}(\zeta_2+b)+o(1)\big)\frac V\varrho\ge\frac{\sigma_d}\varrho\big(\mathsf f_d(\theta)-\zeta\big)V .
+\]
+(On the event $\abs{O^{\rm c}}>4l^d$, whose probability is at most $C\zeta_2$, we use that the bracket is not negative.)\qed
+
+\begin{remark}
+For $\theta\to0$ Lemma~\ref{k:lem:cont} gives $\mathsf f_d(\theta)\approx e_d\,\theta$, and this is the energy in \cite[Theorem 1.1]{P}. For $\theta\to1$ the energy is close to $\frac{\sigma_d}\varrho e_d(1-\theta)$. This is the energy of bubbles of the undoped phase in the dense phase, with the same size and shape as the droplets.
+\end{remark}
+
+
+\section{The profile of the holes}\label{w:sec}
+We prove Theorems~\ref{q:thm:profile} and~\ref{q:thm:bubbles}. We consider states with $N-h$ electrons and with an energy of at most
+\begin{equation}\label{w:eq:energy}
+ E_0-2dh+R^{-2}\Big[m_0h+\frac{\sigma_d}\varrho\big(\mathsf f_d(\theta)+\zeta_4\big)\Big(\frac LR\Big)^d\,\Big] .
+\end{equation}
+Here $\zeta_4$ is small depending on $\zeta$ and $\theta_0$ or $\theta'$. By Theorem~\ref{x:thm} with $\frac12\zeta_4$ in place of $\zeta$ the states in the two theorems satisfy this bound, if $\zeta''$ is small and $U_0$ is large depending on $\zeta_4$. For the kernel in the definition of $\mathcal F_q$ we take the numbers $K$ and $\zeta'$ from Proposition~\ref{k:prop}, as they are chosen below.
+
+\subsection{Windows}
+\begin{proposition}\label{w:prop:windows}
+For $0<\zeta_6\le1$ let $K,\zeta',K_0'$ be numbers for which the estimate in Proposition~\ref{k:prop} holds with $\zeta_6$ in place of $\zeta$. There is $K_1'\ge K_0'$, which depends on $K$, $\zeta_6$ and $C_0$, and for every $K'\ge K_1'$ there are $\varrho_0$ and $C'$, such that the following holds for $\varrho\ge\varrho_0$ and every cube $Q$ of a side $l\ge C'\varrho$. Let $(\Gamma,P)$ be a state of the continuum with $\rho+t\le C_0$, $\abs O\le4l^d$, $K^{d-1}\abs{O\setminus Q}\le\zeta_6l^d$ and
+\[
+ \cX(\Gamma,P)+\mathcal U_Q(O)\le\frac{\sigma_d}\varrho\big(\mathsf f_d(\theta)+\zeta_6\big)\,l^d .
+\]
+For at least three quarters of all translations of a grid of cubes $q$ of the side $K'$ there are sets $E_q\subset q$, such that for all cubes $q\subset\varrho^{-1}Q$, except for a part $C\sqrt{\zeta_6}$ of them,
+\[
+ \big|\big(q\cap\varrho^{-1}O\big)\triangle E_q\big|\le\zeta_6\quad\text{and}\quad\mathcal F_q(E_q)\le\big(\mathsf f_d(\theta)+C\sqrt{\zeta_6}\big)K'^d .
+\]
+\end{proposition}
+\begin{proof}
+We use Step 1 of the proof of Proposition~\ref{b:prop:cont}. Its errors are estimated there in the mean over the translations of the grid, so for at least three quarters of the translations they are at most four times as large. By \eqref{b:eq:cube}, with $\zeta_6$ in place of $\frac12\zeta_1$, and Proposition~\ref{k:prop} the numbers
+\[
+ \mathsf x_q=\cX(\Gamma_q)+\mathcal U_q(O_q)-\frac{\sigma_d}\varrho\big(\mathsf f_d(\theta)-2\zeta_6\big)(K'\varrho)^d
+\]
+are not negative, and their sum is at most $C\zeta_6\frac{\sigma_d}\varrho l^d$. So $\mathsf x_q\le\sqrt{\zeta_6}\,\frac{\sigma_d}\varrho(K'\varrho)^d$ for all $q$, except for a part $C\sqrt{\zeta_6}$ of them. For these $q$ and large $\varrho$ there is a set $E_q$ with the two properties. Otherwise there would be a sequence $\varrho_i\to\infty$ without such a set, but by Step 2 of the same proof the limit of a subsequence is such a set.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{q:thm:profile}}
+\emph{Step 1, the states.} Let $\zeta_6$ be small depending on $\zeta$, and choose $K,\zeta',K_0'$ in Proposition~\ref{k:prop} for $\zeta_6^2$ in place of $\zeta$. The proof of Theorem~\ref{b:thm} uses of the state only an upper bound for its energy. With $\eta,\zeta_2,b,\zeta_4$ small depending on $\zeta_6$ and $K$ it gives
+\[
+ \E\big[\cX(\Gamma^{\rm c},P^{\rm c})+\mathcal U_Q(O^{\rm c})\big]\le\frac{\sigma_d}\varrho\big(\mathsf f_d(\theta)+\zeta_6^2\big)V .
+\]
+By Proposition~\ref{b:prop:cont} the bracket is at least $\frac{\sigma_d}\varrho(\mathsf f_d(\theta)-C\zeta_6^2)V$ with a probability of at least $1-C\zeta_6^2$, if we choose the numbers there for $\zeta_6^2$, and it is not negative. So by Markov's inequality the assumptions of Proposition~\ref{w:prop:windows} hold with a probability of at least $1-C\zeta_6$. The number $C_0$ depends on $\zeta_2$ and $b$, but not on $K'$ and $U$. So $K_1'$ in this proposition is known before $U$ is chosen.
+
+\emph{Step 2, the set.} Let $E=\bigcup_qE_q$ for a suitable translation of the grid, where $E_q=\emptyset$ for the exceptional cubes. Then $\abs{\varrho E\triangle O^{\rm c}}\le C\big(\sqrt{\zeta_6}+\zeta_6K'^{-d}\big)V$, up to the parts of $O^{\rm c}$ in the cubes at the boundary of $Q$, whose volume is $o(1)V$ for $L\to\infty$. With \cite[(4.10)]{P} also $\abs{\varrho E\triangle\sfF}\le C(\sqrt{\zeta_6}+\sqrt{\zeta_2})V$ with a probability of at least $1-C\sqrt{\zeta_2}$. \emph{The set depends on more than the leaf.} But for every leaf for which there is at least one good realization of the other random variables we choose the set of such a realization. The probability of these leaves is at least the one of the good event.
+
+\emph{Step 3, the missing electrons.} We claim that for all configurations $X$ on the support of a leaf with $\rho_*v(\sfF)\ge(1-\zeta_9)h$
+\begin{equation}\label{w:eq:marks}
+ \sum_{\mathsf c}\big|N_{\mathsf c}(X)-\rho_*\abs{\sfF\cap\mathsf c}\big|\le C\big(\zeta_9+b+o(1)\big)h .
+\end{equation}
+This is \cite[(5.6)]{P}. The points of $\sfF$ at a distance of at most $C\ell_k$ from the faces of the cubes $\mathsf c$ have together at most the volume $\frac{C\ell_k}{\zeta\varrho}V=o(1)h$, since $\theta\ge\theta_0$. \emph{So here no knowledge of the set $\sfF$ is needed.} The rest of the proof of \cite[(5.6)]{P} did not use the form of $\sfF$. Steps 4 and 5 of the proof of \cite[Theorem 5.1]{P} hold without a change, since they use only that $X_f\le C_{\theta_0}h/\varrho$, and that $\sum_{\mathsf c}\abs{\#_{\mathsf c}-a_{\mathsf c}}$ changes by at most $o(1)h$ under the circuit, for all numbers $a_{\mathsf c}$. With $\abs{\sfF\triangle\varrho E}$ from Step 2 this is the theorem, if $\zeta_6$, $\zeta_2$, $\zeta_9$ and $b$ are small depending on $\zeta$ and $\theta_0$.\qed
+
+\subsection{Proof of Theorem \ref{q:thm:bubbles}}
+Let $\zeta_8$ be small depending on $\zeta$, and let $r,\varepsilon_0,\varepsilon_1$ be the numbers in \cite[Lemma 5.5]{P} for $\zeta_8$ in place of $\zeta$, and $\zeta_5$ the number in \cite[Lemma 5.4]{P} for $r$, $\varepsilon_0$ and $\frac14\varepsilon_1$. Let first $K\ge\zeta_5^{-1}$ and $\zeta'\le\zeta_5$ with $e(K,\zeta')\ge e_d-\zeta_7$, where $\zeta_7$ is small depending on $\zeta_5$, $\varepsilon_0$ and $\varepsilon_1$. Then let $c_\zeta$ be so small that for $\theta'\le c_\zeta$
+\begin{equation}\label{w:eq:small}
+ \mathsf f_d(\theta)=\mathsf f_d(\theta')\le(e_d+\zeta_7)\,\theta',\qquad\theta'\norm{\mathsf v}_1\le\zeta_7 .
+\end{equation}
+Now $\theta'$ is fixed, and all other numbers may depend on it. We use Theorem~\ref{q:thm:profile} and its proof with $\zeta_6$ so small that $C\sqrt{\zeta_6}\le\zeta_7\theta'$, and with a large $K'$. (The numbers $K$ and $\zeta'$ in Proposition~\ref{k:prop} can be replaced by a larger and a smaller one, so we may assume that they are at least as good as the ones above. \emph{But they depend on $\theta'$ now, and \eqref{w:eq:small} was a condition for the first pair.} We write $\bar K\ge K$ and $\bar\zeta'\le\zeta'$ for the second pair and use only that the difference $\mathsf v_{\bar K,\bar\zeta'}-\mathsf v_{K,\zeta'}$ is of positive type. So for the charge $(\one_{E_q}-\theta)\one_q$, which has both signs, the energy with the first kernel is not larger than the one with the second kernel.)
+
+\emph{Step 1, the complement in a window.} Let $q$ be one of the good cubes, $E_q$ the set there, and $A_q=q\setminus E_q$. We have $\one_{E_q}-\theta=-(\one_{A_q}-\theta')$ on $q$, and $\Per(A_q)\le\Per(E_q)+2dK'^{d-1}$. The energy of $E_q$ with the kernel $\mathsf v=\mathsf v_{K,\zeta'}$ is at most the one with $\mathsf v_{\bar K,\bar\zeta'}$. So
+\begin{equation}\label{w:eq:Aq}
+ \mathsf e_{K,\zeta'}(A_q)-\theta'\int_{A_q}\int_q\mathsf v(x-y)\dd y\dd x\le\Big(\mathsf f_d(\theta')+\zeta_7\theta'+\frac{2d}{K'}\Big)K'^d\le(e_d+3\zeta_7)\,\theta'K'^d,
+\end{equation}
+if $K'\ge2d/(\zeta_7\theta')$. (The term $\frac12\theta'^2\int_q\int_q\mathsf v\ge0$ has been dropped.) The left side is at least $(e(K,\zeta')-\theta'\norm{\mathsf v}_1)\abs{A_q}\ge(e_d-2\zeta_7)\abs{A_q}$. So $\abs{A_q}\le(1+C\zeta_7)\theta'K'^d$ for every good cube.
+
+\emph{Step 2, the volume.} On the other hand the sum of all $\abs{E_q}$ is at most $\varrho^{-d}\abs{O^{\rm c}}$ plus $\zeta_6$ for each cube, and $\rho_*\abs{O^{\rm c}}\le h+C\sqrt{\zeta_2}h$ with a probability of at least $1-C\sqrt{\zeta_2}$, by \cite[(4.10)]{P}. Since $h$ is close to $(1-\theta')\rho_*V$, the mean of $\abs{A_q}$ over the cubes $q$ is at least $(1-\zeta_7)\theta'K'^d$, if $\zeta_2$ and $\zeta_6$ are small depending on $\zeta_7\theta'$. The exceptional cubes are a part $C\sqrt{\zeta_6}\le\zeta_7\theta'$ of all cubes, and contribute at most $\zeta_7\theta'K'^d$ to this mean. With the upper bound in Step 1 it follows that $\abs{A_q}\ge(1-\sqrt{\zeta_7})\theta'K'^d$ for all good cubes, except for a part $C\sqrt{\zeta_7}$ of them. For these $q$ \eqref{w:eq:Aq} gives
+\[
+ \mathsf e_{K,\zeta'}(A_q)\le\Big(\frac{e_d+3\zeta_7}{1-\sqrt{\zeta_7}}+\zeta_7\Big)\abs{A_q}\le(e_d+\zeta_5)\abs{A_q} ,
+\]
+so \cite[Lemma 5.4]{P} holds for $A_q$. The other cubes contain together at most the volume $C\sqrt{\zeta_7}\,\theta'$ of $\bigcup_qA_q$, relative to the volume of all cubes.
+
+\emph{Step 3, the bubbles of a leaf.} Let $A$ be the complement of $\varrho^{-1}\sfF$ in the torus with the side $l/\varrho$. Its volume is $\theta'(l/\varrho)^d$ up to a factor $1\pm\zeta_7$. We have $\abs{\varrho A\triangle(Q\setminus O^{\rm c})}\le\zeta_9\theta'V$ with a probability close to one, where $\zeta_9$ is as small as we like. For at least three quarters of the translations of the grid the points of $A$ at a distance of at most $r+2$ from the faces of the cubes $q$ are at most the part $\frac{Cr}{K'}$ of $A$. So as in \cite[Proposition 5.6]{P} and in Step 2 of the proof of \cite[Theorem 5.1]{P} the set $A$ satisfies the assumption of \cite[Lemma 5.5]{P}. (Here $\zeta_6$ is small compared with $\varepsilon_1$. The points $x\in A$ for which $\sfF$ and $O^{\rm c}$ differ in $B_{r\varrho}(\varrho x)$ by more than $\frac18\varepsilon_1\varrho^d$ are at most the part $Cr^d\zeta_9/\varepsilon_1$ of $A$.) So there are optimal sets $M_j$ with distances of at least $1/\zeta_8$ and $\abs{A\triangle\bigcup_jM_j}\le\zeta_8\abs A$. By \cite{CG,LuoWei,Muratov} they are balls with the radius $r_d$.
+
+\emph{Step 4, the end.} In \eqref{w:eq:marks} and in Steps 4 and 5 of the proof of \cite[Theorem 5.1]{P} all errors are as small as we like compared with $\theta'\rho_*V$, because $b$, $\zeta_9$ and $U$ are chosen after $\theta'$. This gives \eqref{w:eq:bubbles}.\qed
+
+\enlargethispage{2\baselineskip}
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AlbertiChoksiOtto} G. Alberti, R. Choksi and F. Otto, Uniform energy distribution for an isoperimetric problem with long-range interactions, J. Amer. Math. Soc. \textbf{22} (2009), 569--605.
+\bibitem{CG} O. Chodosh and M. Gianocca, No compromise in the liquid drop model, preprint, arXiv:2608.11517 (2026).
+\bibitem{EK} V. J. Emery and S. A. Kivelson, Frustrated electronic phase separation and high-temperature superconductors, Physica C \textbf{209} (1993), 597--621.
+\bibitem{EFK} L. Emmert, R. L. Frank and T. K\"onig, Liquid drop model for nuclear matter in the dilute limit, SIAM J. Math. Anal. \textbf{52} (2020), 1980--1999.
+\bibitem{FLS} R. L. Frank, M. Lewin and R. Seiringer, Liquid drop model for nuclear matter in the low density limit, Comm. Pure Appl. Math. (2026), doi:10.1002/cpa.70039.
+\bibitem{GLL} A. Giuliani, J. L. Lebowitz and E. H. Lieb, Ising models with long-range antiferromagnetic and short-range ferromagnetic interactions, Phys. Rev. B \textbf{74} (2006), 064420.
+\bibitem{GLS} A. Giuliani, E. H. Lieb and R. Seiringer, Formation of stripes and slabs near the ferromagnetic transition, Comm. Math. Phys. \textbf{331} (2014), 333--350.
+\bibitem{GS} A. Giuliani and R. Seiringer, Periodic striped ground states in Ising models with competing interactions, Comm. Math. Phys. \textbf{347} (2016), 983--1007.
+\bibitem{G} D. Goel, Strong enough repulsion makes large drops of holes round in the square and cubic Hubbard models, preprint, December 2026, doi:10.5281/zenodo.25589815.
+\bibitem{N} D. Goel, Light doping splits the Hubbard model into an undoped phase and a hole-rich phase at every fixed strong repulsion $U$, preprint, December 2026, doi:10.5281/zenodo.25599281.
+\bibitem{O} D. Goel, Nearly all holes in the lightly doped Hubbard model gather in one nearly round drop at every fixed strong repulsion $U$, preprint (2026), doi:10.5281/zenodo.25601415.
+\bibitem{P} D. Goel, Weak Coulomb repulsion breaks the hole-rich phase of the lightly doped, strongly repulsive Hubbard model into nearly round droplets of nearly one size, preprint, December 2026, doi:10.5281/zenodo.25602600.
+\bibitem{GrafSchenker} G. M. Graf and D. Schenker, On the molecular limit of Coulomb gases, Comm. Math. Phys. \textbf{174} (1995), 215--227.
+\bibitem{JKS} R. Jamei, S. Kivelson and B. Spivak, Universal aspects of Coulomb-frustrated phase separation, Phys. Rev. Lett. \textbf{94} (2005), 056805.
+\bibitem{KMN} H. Kn\"upfer, C. B. Muratov and M. Novaga, Low density phases in a uniformly charged liquid, Comm. Math. Phys. \textbf{345} (2016), 141--183.
+\bibitem{LCD} J. Lorenzana, C. Castellani and C. Di Castro, Phase separation frustrated by the long-range Coulomb interaction. I. Theory, Phys. Rev. B \textbf{64} (2001), 235127.
+\bibitem{LuoWei} S. Luo and J. Wei, On Gamow's liquid drop model in dimension two, preprint, arXiv:2612.13277 (2026).
+\bibitem{Muratov2010} C. B. Muratov, Droplet phases in non-local Ginzburg--Landau models with Coulomb repulsion in two dimensions, Comm. Math. Phys. \textbf{299} (2010), 45--87.
+\bibitem{Muratov} C. B. Muratov, Crystallization in the two-dimensional liquid drop model, preprint, arXiv:2612.33577 (2026).
+\bibitem{OLD} C. Ortix, J. Lorenzana and C. Di Castro, Frustrated phase separation in two-dimensional charged systems, Phys. Rev. B \textbf{73} (2006), 245117.
+\bibitem{Spadaro} E. N. Spadaro, Uniform energy and density distribution: diblock copolymers' functional, Interfaces Free Bound. \textbf{11} (2009), 447--474.
+\bibitem{SK} B. Spivak and S. A. Kivelson, Phases intermediate between a two-dimensional electron liquid and Wigner crystal, Phys. Rev. B \textbf{70} (2004), 155114.
+\end{thebibliography}
+\end{document}
